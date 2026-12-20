@@ -73,7 +73,10 @@ public final class ShopCommand implements TabExecutor {
         EntityType mob = parseMob(p, args.length >= 3 ? args[2] : null);
         if (mob == null) return;
 
-        Location here = p.getLocation().toBlockLocation().add(0.5, 0, 0.5);
+        // centre of the block you're standing on, but keep your exact height (snow layers, slabs...)
+        Location here = p.getLocation().clone();
+        here.setX(here.getBlockX() + 0.5);
+        here.setZ(here.getBlockZ() + 0.5);
         here.setPitch(0f);
 
         if (kind.equals("admin")) {

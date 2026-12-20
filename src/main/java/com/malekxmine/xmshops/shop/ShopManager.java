@@ -189,6 +189,7 @@ public final class ShopManager {
         e.setSilent(true);
         e.customName(Msg.c(shop.displayName()));
         e.setCustomNameVisible(plugin.getConfig().getBoolean("name-visible", true));
+        e.setGravity(false);                 // stays exactly where it was placed
         if (e instanceof LivingEntity le) {
             le.setAI(false);
             le.setRemoveWhenFarAway(false);
@@ -222,6 +223,22 @@ public final class ShopManager {
         for (Shop s : shops.values()) {
             Location loc = s.location();
             if (loc != null && loc.isChunkLoaded() && s.entity() == null) spawn(s);
+        }
+    }
+
+    /** Put any shopkeeper that got pushed/moved back on its spot. */
+    public void snapBack() {
+        for (Shop s : shops.values()) {
+            Entity e = s.entity();
+            if (e == null) continue;
+            Location home = s.location();
+            if (home == null) continue;
+            Location now = e.getLocation();
+            if (!now.getWorld().equals(home.getWorld()) || now.distanceSquared(home) > 0.01
+                    || Math.abs(now.getYaw() - home.getYaw()) > 1f) {
+                e.setVelocity(new org.bukkit.util.Vector());
+                e.teleport(home);
+            }
         }
     }
 

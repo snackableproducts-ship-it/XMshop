@@ -51,6 +51,7 @@ public final class XMShops extends JavaPlugin {
         // spawn shopkeepers once worlds are ready, then keep checking for missing ones
         getServer().getScheduler().runTask(this, shops::spawnAllLoaded);
         getServer().getScheduler().runTaskTimer(this, shops::spawnAllLoaded, 100L, 100L);
+        getServer().getScheduler().runTaskTimer(this, shops::snapBack, 20L, 10L);
         getLogger().info("XMShops by MalekXMine enabled.");
     }
 

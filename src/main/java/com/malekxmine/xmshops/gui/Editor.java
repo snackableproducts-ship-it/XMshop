@@ -237,7 +237,9 @@ public final class Editor implements Listener {
                     return;
                 }
                 capture(top, s);
-                Location spot = to.toBlockLocation().add(0.5, 0, 0.5);
+                Location spot = to.clone();
+                spot.setX(to.getBlockX() + 0.5);
+                spot.setZ(to.getBlockZ() + 0.5);
                 spot.setYaw(to.getYaw());
                 spot.setPitch(0f);
                 shop.setLocation(spot);
