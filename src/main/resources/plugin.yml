@@ -1,0 +1,23 @@
+name: XMShops
+version: '${version}'
+main: com.malekxmine.xmshops.XMShops
+api-version: '26.1'
+author: MalekXMine
+description: Villager shopkeepers - admin shops and chest-stocked player shops.
+
+commands:
+  shop:
+    description: Create and manage shopkeepers.
+    usage: /shop help
+    aliases: [xmshop, xmshops, shopkeeper]
+
+permissions:
+  xmshops.player:
+    description: Create player shops (stocked from a chest).
+    default: true
+  xmshops.admin:
+    description: Create admin shops, edit/remove any shop, reload.
+    default: op
+  xmshops.bypass:
+    description: Open/break other players' shop chests and ignore the shop limit.
+    default: op

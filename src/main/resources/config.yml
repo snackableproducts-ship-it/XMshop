@@ -1,0 +1,47 @@
+# ---------------------------------------------
+#  XMShops by MalekXMine
+#  Colour codes use & (e.g. &a green, &l bold)
+# ---------------------------------------------
+
+prefix: "&8[&aShops&8] &7"
+
+# Max player shops each player can own (players with xmshops.bypass ignore this)
+max-player-shops: 5
+
+# Mob types you can use for a shopkeeper (first one is the default)
+allowed-mobs:
+  - VILLAGER
+  - WANDERING_TRADER
+  - ZOMBIE_VILLAGER
+  - PIGLIN
+  - WITCH
+  - PILLAGER
+  - SKELETON
+  - ZOMBIE
+  - IRON_GOLEM
+  - SNOW_GOLEM
+  - CREEPER
+  - BLAZE
+  - ENDERMAN
+  - FOX
+  - CAT
+  - WOLF
+  - PIG
+  - COW
+  - SHEEP
+  - CHICKEN
+  - RABBIT
+  - PANDA
+  - POLAR_BEAR
+  - ALLAY
+  - AXOLOTL
+  - FROG
+
+# If the owner breaks a player shop's chest, delete the shop too
+delete-shop-when-chest-broken: true
+
+# Show the shop name above the shopkeeper
+name-visible: true
+
+# Max trades per shop (8 per editor page)
+max-trades: 40
